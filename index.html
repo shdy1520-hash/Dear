@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4eee5" />
+  <title>dear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4eee5; --card: #fbf8f2; --ink: #49382f;
+      --muted: #907d6d; --line: #e6dacc; --brown: #80634f;
+      --brown-dark: #604936; --gold: #c5a77d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      background: radial-gradient(ellipse at 50% 0%, #fffaf2 0%, var(--paper) 65%);
+      font-family: "DM Sans", sans-serif; overflow-x: hidden;
+    }
+    .sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .star { position: absolute; color: #b99b75; opacity: .55; animation: twinkle 3s ease-in-out infinite; }
+    .shooting {
+      position: absolute; width: 90px; height: 1px;
+      background: linear-gradient(90deg, rgba(197,167,125,0), #c5a77d, rgba(197,167,125,0));
+      transform: rotate(-28deg); animation: shoot 8s linear infinite; opacity: 0;
+    }
+    @keyframes twinkle { 50% { opacity: .18; transform: scale(.75); } }
+    @keyframes shoot {
+      0% { transform: translate(0,0) rotate(-28deg); opacity: 0; }
+      5% { opacity: .7; } 18% { transform: translate(-220px,110px) rotate(-28deg); opacity: 0; }
+      100% { transform: translate(-220px,110px) rotate(-28deg); opacity: 0; }
+    }
+    .wrap { position: relative; z-index: 1; width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 60px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { font: 500 30px "Playfair Display", serif; letter-spacing: .02em; }
+    .tagline { color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    main { width: min(610px, 100%); margin: 68px auto 0; }
+    .eyebrow { color: var(--brown); text-align: center; letter-spacing: .2em; text-transform: uppercase; font-size: 10px; }
+    h1 { font: 400 clamp(38px, 8vw, 58px)/1.12 "Playfair Display", serif; text-align: center; margin: 14px 0 12px; }
+    .intro { text-align: center; color: var(--muted); line-height: 1.8; font-size: 14px; max-width: 430px; margin: 0 auto 30px; }
+    .panel { background: rgba(251,248,242,.88); border: 1px solid var(--line); border-radius: 22px; padding: clamp(20px, 5vw, 34px); box-shadow: 0 18px 55px rgba(86,64,45,.07); backdrop-filter: blur(8px); }
+    .tabs { display: flex; gap: 8px; padding: 4px; border-radius: 999px; background: #f0e8dc; margin-bottom: 22px; }
+    .tabs button { flex: 1; border: 0; border-radius: 999px; padding: 10px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; }
+    .tabs button.active { background: #fffaf3; color: var(--brown-dark); box-shadow: 0 2px 8px rgba(70,50,35,.08); }
+    label { display: block; font-size: 12px; color: var(--brown); margin: 15px 0 7px; }
+    input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fffdf9; padding: 13px 14px; color: var(--ink); font: 14px "DM Sans", sans-serif; outline: none; }
+    input:focus, textarea:focus { border-color: #b99b75; box-shadow: 0 0 0 3px rgba(185,155,117,.13); }
+    textarea { min-height: 125px; resize: vertical; line-height: 1.7; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .primary { width: 100%; margin-top: 20px; padding: 13px 18px; border: 0; border-radius: 999px; background: var(--brown); color: #fffaf3; cursor: pointer; font: 500 14px "DM Sans", sans-serif; transition: .2s; }
+    .primary:hover { background: var(--brown-dark); transform: translateY(-1px); }
+    .secondary { border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; color: var(--brown); background: transparent; cursor: pointer; font: inherit; }
+    .hidden { display: none !important; }
+    .message { min-height: 20px; margin: 13px 0 0; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.5; }
+    .topline { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .section-title { font: 400 25px "Playfair Display", serif; margin: 0; }
+    .letter { border: 1px solid var(--line); background: #fffdf9; border-radius: 15px; padding: 17px; margin-top: 12px; }
+    .letter h3 { font: 500 18px "Playfair Display", serif; margin: 0 0 7px; }
+    .letter p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+    .letter .body { margin-top: 12px; color: var(--ink); font-size: 14px; white-space: pre-wrap; }
+    .empty { text-align: center; color: var(--muted); padding: 25px 10px; font-size: 13px; }
+    footer { text-align: center; margin-top: 30px; color: #a18e7c; font: 13px "Playfair Display", serif; }
+    @media (max-width: 520px) { .wrap { padding-top: 24px; } main { margin-top: 48px; } .tagline { display: none; } .row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="star" style="top:12%;left:12%">✦</span><span class="star" style="top:25%;left:85%;animation-delay:1s">✧</span>
+    <span class="star" style="top:68%;left:8%;animation-delay:1.7s">✧</span><span class="star" style="top:78%;left:91%;animation-delay:.6s">✦</span>
+    <span class="shooting" style="top:18%;left:78%;animation-delay:1s"></span><span class="shooting" style="top:57%;left:45%;animation-delay:5s"></span>
+  </div>
+  <div class="wrap">
+    <header><div class="logo">dear</div><div class="tagline">a little time capsule for your words</div></header>
+    <main>
+      <div id="authView">
+        <div class="eyebrow">A letter to another day</div>
+        <h1>Some words are<br>worth waiting for.</h1>
+        <p class="intro">Leave a little piece of today for the person you'll be tomorrow.</p>
+        <section class="panel">
+          <div class="tabs">
+            <button id="loginTab" class="active" type="button">Log in</button>
+            <button id="signupTab" type="button">Create account</button>
+          </div>
+          <form id="authForm">
+            <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password" minlength="6" required>
+            <button class="primary" id="authSubmit" type="submit">Log in</button>
+          </form>
+          <p class="message" id="authMessage" role="status"></p>
+        </section>
+      </div>
+
+      <div id="appView" class="hidden">
+        <div class="topline"><div><div class="eyebrow" style="text-align:left">Your private space</div><h2 class="section-title">Welcome to dear.</h2></div><button id="logout" class="secondary" type="button">Log out</button></div>
+        <section class="panel">
+          <h2 class="section-title">Write a letter</h2>
+          <form id="letterForm">
+            <label for="letterTitle">A title for this moment</label><input id="letterTitle" maxlength="80" placeholder="A little note to my future self">
+            <label for="letterBody">Your words</label><textarea id="letterBody" placeholder="Write whatever you want to remember..." required></textarea>
+            <div class="row">
+              <div><label for="unlockDate">Open on</label><input id="unlockDate" type="date" required></div>
+              <div><label for="unlockTime">At</label><input id="unlockTime" type="time" value="09:00" required></div>
+            </div>
+            <button class="primary" type="submit">Save this letter</button>
+          </form>
+          <p class="message" id="letterMessage" role="status"></p>
+        </section>
+        <section style="margin-top:30px">
+          <h2 class="section-title">Your letters</h2>
+          <div id="lettersList"><p class="empty">Loading your letters...</p></div>
+        </section>
+      </div>
+      <footer>made of moments, saved with love ✦</footer>
+    </main>
+  </div>
+
+  <!-- Supabase browser library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Replace these two placeholders with your Supabase Project URL and Publishable key.
+    // Never put your Supabase Secret/service_role key in this file.
+    const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+    const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+    const configured = !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+    const supabase = configured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    let authMode = "login";
+    const $ = (id) => document.getElementById(id);
+    const authView = $("authView"), appView = $("appView");
+
+    function showMessage(id, message, isError = false) {
+      const el = $(id); el.textContent = message;
+      el.style.color = isError ? "#a35b4b" : "";
+    }
+    function setAuthMode(mode) {
+      authMode = mode;
+      $("loginTab").classList.toggle("active", mode === "login");
+      $("signupTab").classList.toggle("active", mode === "signup");
+      $("authSubmit").textContent = mode === "login" ? "Log in" : "Create account";
+      $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
+      showMessage("authMessage", "");
+    }
+    $("loginTab").addEventListener("click", () => setAuthMode("login"));
+    $("signupTab").addEventListener("click", () => setAuthMode("signup"));
+
+    $("authForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabase) return showMessage("authMessage", "Add your Supabase URL and Publishable key in this file first.", true);
+      const email = $("email").value.trim(), password = $("password").value;
+      $("authSubmit").disabled = true;
+      showMessage("authMessage", "Please wait...");
+      const result = authMode === "signup"
+        ? await supabase.auth.signUp({ email, password })
+        : await supabase.auth.signInWithPassword({ email, password });
+      $("authSubmit").disabled = false;
+      if (result.error) return showMessage("authMessage", result.error.message, true);
+      if (authMode === "signup" && !result.data.session) {
+        return showMessage("authMessage", "Check your email to confirm your account, then log in.");
+      }
+      showMessage("authMessage", "You're in.");
+      await refreshSession();
+    });
+
+    $("logout").addEventListener("click", async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) showMessage("letterMessage", error.message, true);
+      await refreshSession();
+    });
+
+    $("letterForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabase) return;
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return showMessage("letterMessage", "Please log in again.", true);
+      const date = $("unlockDate").value, time = $("unlockTime").value;
+      const unlockAt = new Date(`${date}T${time}`).toISOString();
+      if (new Date(unlockAt) <= new Date()) {
+        return showMessage("letterMessage", "Choose a date and time in the future.", true);
+      }
+      const payload = {
+        user_id: user.id,
+        title: $("letterTitle").value.trim() || "A little letter",
+        content: $("letterBody").value.trim(),
+        unlock_at: unlockAt
+      };
+      const { error } = await supabase.from("letters").insert(payload);
+      if (error) return showMessage("letterMessage", error.message, true);
+      $("letterForm").reset();
+      $("unlockTime").value = "09:00";
+      showMessage("letterMessage", "Your letter has been saved.");
+      await loadLetters();
+    });
+
+    async function loadLetters() {
+      const list = $("lettersList");
+      list.innerHTML = '<p class="empty">Loading your letters...</p>';
+      const { data, error } = await supabase.from("letters")
+        .select("id,title,content,unlock_at,created_at")
+        .order("unlock_at", { ascending: true });
+      if (error) {
+        list.innerHTML = '<p class="empty">Could not load letters. Check your table columns and Row Level Security policies.</p>';
+        return;
+      }
+      if (!data || data.length === 0) {
+        list.innerHTML = '<p class="empty">No letters yet. Your first little time capsule can start here.</p>';
+        return;
+      }
+      list.replaceChildren();
+      data.forEach((letter) => {
+        const unlocked = new Date(letter.unlock_at) <= new Date();
+        const article = document.createElement("article"); article.className = "letter";
+        const heading = document.createElement("h3"); heading.textContent = letter.title || "A little letter";
+        const meta = document.createElement("p");
+        meta.textContent = unlocked ? "Ready to open" : `Opens ${new Date(letter.unlock_at).toLocaleString()}`;
+        article.append(heading, meta);
+        if (unlocked) {
+          const body = document.createElement("div"); body.className = "body"; body.textContent = letter.content;
+          article.append(body);
+        } else {
+          const note = document.createElement("p"); note.className = "body"; note.textContent = "This letter is still waiting for its day.";
+          article.append(note);
+        }
+        list.append(article);
+      });
+    }
+
+    async function refreshSession() {
+      if (!supabase) {
+        showMessage("authMessage", "Before using dear, add your Supabase Project URL and Publishable key in the script at the bottom.", true);
+        return;
+      }
+      const { data: { session } } = await supabase.auth.getSession();
+      authView.classList.toggle("hidden", !!session);
+      appView.classList.toggle("hidden", !session);
+      if (session) await loadLetters();
+    }
+
+    if (supabase) {
+      supabase.auth.onAuthStateChange(() => refreshSession());
+      refreshSession();
+    } else {
+      showMessage("authMessage", "Before using dear, add your Supabase Project URL and Publishable key in the script at the bottom.", true);
+    }
+  </script>
+</body>
+</html>
